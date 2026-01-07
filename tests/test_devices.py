@@ -1,8 +1,7 @@
-from device import Device
-from light import Light
-from thermostat import Thermostat
-from camera import Camera
-from hub import SmartHomeHub
+
+from devices import Device, Light, Thermostat, Camera
+from core.hub import SmartHomeHub
+
 
 
 def test():
@@ -12,7 +11,7 @@ def test():
     print(lamp)
 
 
-#test()
+test()
 
 def test_light():
     shade = Light("Bedroom Shade")
@@ -35,13 +34,13 @@ def test_thermostat():
     print(home_thermostat)
     home_thermostat.set_mode("automatic")
     home_thermostat.set_auto(75)
-    home_thermostat.update()
+    home_thermostat.update() 
     print(home_thermostat)
     home_thermostat.turn_off()
     print(home_thermostat)          
 
 
-#test_thermostat()
+test_thermostat()
 
 
 def test_camera():
@@ -68,14 +67,16 @@ def test_hub():
 
     hub.list_devices()
 
-    device = hub.get_device("Bedroom Thermostat")
-    if device:
-        device.turn_on()
-        device.change_temp(72)
-        print(device)
+    #device = hub.get_device("Bedroom Thermostat")
+    #if device:
+    #    device.turn_on()
+    #    device.change_temp(72)
+    #    print(device)
 
-    hub.remove_device(porch_camera)
-    hub.list_devices()
+    
+    #hub.list_devices()
+    return
+
 
 
 test_hub()

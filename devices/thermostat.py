@@ -1,4 +1,4 @@
-from device import Device
+from devices.base import Device
 
 class Thermostat(Device):
     def __init__(self, name, temperature=72):

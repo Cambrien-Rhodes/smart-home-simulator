@@ -1,4 +1,5 @@
-from device import Device
+from devices.base import Device
+
 
 class Light(Device):
     def __init__(self,name, brightness=100, color ="white"):
